@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2a">
+  <title>Cài đặt License Apps — HOMESTECH JSC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; background:#f3f6fa; }
+    .brand-mark { background:linear-gradient(145deg,#10b981,#0f766e); box-shadow:0 10px 25px rgba(16,185,129,.22); }
+    .input-field:focus { outline:none; border-color:#10b981; box-shadow:0 0 0 4px rgba(16,185,129,.10); }
+    .btn-primary { background:#0b2638; transition:all .18s ease; }
+    .btn-primary:hover { background:#10445a; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-xl border-b border-slate-200">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-7 h-[72px] flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="brand-mark w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-sliders"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[10px] uppercase tracking-[.18em] text-emerald-700 font-extrabold">HOMESTECH License Center</p>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Quản lý danh mục &amp; link Key App</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-seed" type="button" onclick="handleSeedDefaults()" class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 px-3.5 py-2.5 text-xs font-bold transition">
+          <i class="fa-solid fa-database"></i> Nạp dữ liệu mẫu
+        </button>
+        <a href="homeskey.html" class="inline-flex items-center gap-2 rounded-xl bg-[#0b2638] hover:bg-[#10445a] text-white px-4 py-2.5 text-xs font-bold transition">
+          <i class="fa-solid fa-arrow-left"></i> Về trang chủ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1320px] mx-auto px-4 sm:px-7 py-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Form Thêm / Sửa -->
+    <section class="lg:col-span-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm sticky top-[92px]">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 id="form-title" class="text-lg font-extrabold text-slate-900">Thêm phần mềm mới</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Lưu xong sẽ tự động đồng bộ lên <code class="text-emerald-700 font-semibold">homeskey.html</code></p>
+          </div>
+          <span id="edit-badge" class="hidden rounded-full bg-amber-100 text-amber-800 px-2.5 py-1 text-[10px] font-extrabold uppercase">Đang sửa</span>
+        </div>
+
+        <form id="app-form" class="space-y-4">
+          <input type="hidden" id="app-id">
+
+          <div>
+            <label for="app-name" class="block text-xs font-bold text-slate-700 mb-1.5">Tên sản phẩm / phần mềm <span class="text-rose-500">*</span></label>
+            <input id="app-name" type="text" required placeholder="VD: HTSoft POS, MotoRent..." class="input-field w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="app-category" class="block text-xs font-bold text-slate-700 mb-1.5">Lĩnh vực / Danh mục <span class="text-rose-500">*</span></label>
+              <input id="app-category" type="text" required placeholder="VD: Quán Cafe / F&B" class="input-field w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium">
+            </div>
+            <div>
+              <label for="app-status" class="block text-xs font-bold text-slate-700 mb-1.5">Trạng thái</label>
+              <select id="app-status" class="input-field w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium">
+                <option value="active">Đang hoạt động</option>
+                <option value="coming_soon">Sắp ra mắt</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="app-url" class="block text-xs font-bold text-slate-700 mb-1.5">Link trang quản lý Key <span class="text-rose-500">*</span></label>
+            <input id="app-url" type="text" required placeholder="https://homestechjsc.github.io/.../activeKey.html" class="input-field w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium">
+            <p class="text-[11px] text-slate-400 mt-1">Nếu trạng thái "Sắp ra mắt", có thể nhập <code class="font-semibold">#</code>.</p>
+          </div>
+
+          <div>
+            <label for="app-desc" class="block text-xs font-bold text-slate-700 mb-1.5">Mô tả ngắn</label>
+            <textarea id="app-desc" rows="3" placeholder="Mô tả chức năng của trang quản lý bản quyền này..." class="input-field w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium resize-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label for="app-icon" class="block text-xs font-bold text-slate-700 mb-1.5">Class Icon (FontAwesome)</label>
+              <input id="app-icon" type="text" value="fa-solid fa-key" placeholder="fa-solid fa-key" class="input-field w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium">
+            </div>
+            <div>
+              <label for="app-order" class="block text-xs font-bold text-slate-700 mb-1.5">Thứ tự</label>
+              <input id="app-order" type="number" value="1" min="0" class="input-field w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium">
+            </div>
+          </div>
+
+          <!-- Chọn nhanh icon -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="pickIcon('fa-solid fa-cash-register')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs text-slate-600"><i class="fa-solid fa-cash-register"></i></button>
+            <button type="button" onclick="pickIcon('fa-solid fa-motorcycle')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs text-slate-600"><i class="fa-solid fa-motorcycle"></i></button>
+            <button type="button" onclick="pickIcon('fa-solid fa-key')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs text-slate-600"><i class="fa-solid fa-key"></i></button>
+            <button type="button" onclick="pickIcon('fa-solid fa-building')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs text-slate-600"><i class="fa-solid fa-building"></i></button>
+            <button type="button" onclick="pickIcon('fa-solid fa-video')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs text-slate-600"><i class="fa-solid fa-video"></i></button>
+            <button type="button" onclick="pickIcon('fa-solid fa-store')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs text-slate-600"><i class="fa-solid fa-store"></i></button>
+            <button type="button" onclick="pickIcon('fa-solid fa-users')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs text-slate-600"><i class="fa-solid fa-users"></i></button>
+            <button type="button" onclick="pickIcon('fa-solid fa-plus')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-xs text-slate-600"><i class="fa-solid fa-plus"></i></button>
+          </div>
+
+          <div>
+            <label for="app-icon-bg" class="block text-xs font-bold text-slate-700 mb-1.5">Màu nền Icon</label>
+            <select id="app-icon-bg" class="input-field w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium">
+              <option value="bg-emerald-50 text-emerald-600">Xanh ngọc (Emerald)</option>
+              <option value="bg-blue-50 text-blue-600">Xanh dương (Blue)</option>
+              <option value="bg-amber-50 text-amber-600">Vàng cam (Amber)</option>
+              <option value="bg-violet-50 text-violet-600">Tím (Violet)</option>
+              <option value="bg-rose-50 text-rose-600">Đỏ hồng (Rose)</option>
+              <option value="bg-slate-100 text-slate-500">Xám (Slate)</option>
+            </select>
+          </div>
+
+          <div class="pt-2 flex items-center gap-2.5">
+            <button id="btn-submit" type="submit" class="btn-primary flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-extrabold text-white">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu lên hệ thống
+            </button>
+            <button id="btn-cancel" type="button" onclick="resetForm()" class="hidden rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-4 py-3 text-sm font-bold text-slate-600">
+              Hủy
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Danh sách hiện có -->
+    <section class="lg:col-span-7 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Danh sách đang hiển thị trên Firebase</h2>
+          <p class="text-xs text-slate-500">Tổng cộng: <strong id="total-count" class="text-slate-900">0</strong> hệ thống</p>
+        </div>
+        <button type="button" onclick="handleSeedDefaults()" class="sm:hidden inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 px-3 py-2 text-[11px] font-bold">
+          <i class="fa-solid fa-database"></i> Nạp mẫu
+        </button>
+      </div>
+
+      <div id="list-container" class="space-y-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-400">
+          <i class="fa-solid fa-spinner fa-spin mr-2"></i>Đang tải dữ liệu từ Firebase...
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 text-white px-4 py-3 text-xs font-bold shadow-lg flex items-center gap-2"></div>
+
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let allApps = [];
+
+    const form = document.getElementById("app-form");
+    const listContainer = document.getElementById("list-container");
+    const totalCountEl = document.getElementById("total-count");
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      toast.className = `fixed bottom-5 right-5 z-50 rounded-xl px-4 py-3 text-xs font-bold shadow-lg flex items-center gap-2 ${isError ? "bg-rose-600 text-white" : "bg-slate-900 text-white"}`;
+      toast.innerHTML = `<i class="fa-solid ${isError ? "fa-circle-exclamation" : "fa-circle-check text-emerald-400"}"></i>${escapeHtml(message)}`;
+      setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    function pickIcon(iconClass) {
+      document.getElementById("app-icon").value = iconClass;
+    }
+
+    function resetForm() {
+      form.reset();
+      document.getElementById("app-id").value = "";
+      document.getElementById("app-icon").value = "fa-solid fa-key";
+      document.getElementById("app-order").value = allApps.length + 1;
+      document.getElementById("form-title").textContent = "Thêm phần mềm mới";
+      document.getElementById("btn-submit").innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Lưu lên hệ thống`;
+      document.getElementById("edit-badge").classList.add("hidden");
+      document.getElementById("btn-cancel").classList.add("hidden");
+    }
+
+    function editApp(id) {
+      const item = allApps.find(a => a.id === id);
+      if (!item) return;
+      document.getElementById("app-id").value = item.id;
+      document.getElementById("app-name").value = item.name || "";
+      document.getElementById("app-category").value = item.category || "";
+      document.getElementById("app-status").value = item.status || "active";
+      document.getElementById("app-url").value = item.url || "";
+      document.getElementById("app-desc").value = item.description || "";
+      document.getElementById("app-icon").value = item.icon || "fa-solid fa-key";
+      document.getElementById("app-icon-bg").value = item.iconBg || "bg-emerald-50 text-emerald-600";
+      document.getElementById("app-order").value = item.order ?? 1;
+
+      document.getElementById("form-title").textContent = "Chỉnh sửa phần mềm";
+      document.getElementById("btn-submit").innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Cập nhật thay đổi`;
+      document.getElementById("edit-badge").classList.remove("hidden");
+      document.getElementById("btn-cancel").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function removeApp(id, name) {
+      if (!confirm(`Bạn có chắc muốn xóa "${name}" khỏi danh sách?`)) return;
+      try {
+        await deleteLicenseApp(id);
+        if (document.getElementById("app-id").value === id) resetForm();
+        showToast(`Đã xóa "${name}"`);
+      } catch (err) {
+        showToast("Xóa thất bại: " + err.message, true);
+      }
+    }
+
+    async function handleSeedDefaults() {
+      try {
+        const seeded = await seedDefaultApps();
+        if (seeded) {
+          showToast("Đã nạp 3 hệ thống mẫu lên Firebase!");
+        } else {
+          showToast("Firebase đã có dữ liệu, không cần nạp mẫu.");
+        }
+      } catch (err) {
+        showToast("Lỗi nạp dữ liệu: " + err.message, true);
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("app-id").value.trim();
+      const payload = {
+        name: document.getElementById("app-name").value.trim(),
+        category: document.getElementById("app-category").value.trim(),
+        status: document.getElementById("app-status").value,
+        url: document.getElementById("app-url").value.trim() || "#",
+        description: document.getElementById("app-desc").value.trim(),
+        icon: document.getElementById("app-icon").value.trim() || "fa-solid fa-key",
+        iconBg: document.getElementById("app-icon-bg").value,
+        order: Number(document.getElementById("app-order").value || 0)
+      };
+
+      const btn = document.getElementById("btn-submit");
+      btn.disabled = true;
+      try {
+        if (id) {
+          await updateLicenseApp(id, payload);
+          showToast(`Đã cập nhật "${payload.name}"`);
+        } else {
+          await addLicenseApp(payload);
+          showToast(`Đã thêm "${payload.name}"`);
+        }
+        resetForm();
+      } catch (err) {
+        showToast("Lưu thất bại: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function renderList(apps) {
+      allApps = apps;
+      totalCountEl.textContent = apps.length;
+
+      if (!apps.length) {
+        listContainer.innerHTML = `
+          <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
+            <div class="mx-auto w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-lg mb-3">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-700">Chưa có phần mềm nào trong Firebase</p>
+            <p class="text-xs text-slate-500 mt-1">Thêm mới ở khung bên trái hoặc bấm nút <strong>Nạp dữ liệu mẫu</strong> ở góc trên.</p>
+          </div>`;
+        return;
+      }
+
+      listContainer.innerHTML = apps.map(app => {
+        const active = app.status === "active";
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-sm hover:border-emerald-200 transition">
+            <div class="flex items-start gap-3.5 flex-1 min-w-0">
+              <div class="w-11 h-11 rounded-2xl ${escapeHtml(app.iconBg || "bg-slate-100 text-slate-500")} flex items-center justify-center shrink-0">
+                <i class="${escapeHtml(app.icon || "fa-solid fa-key")}"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(app.name)}</h3>
+                  <span class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${active ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">
+                    ${active ? "Đang hoạt động" : "Sắp ra mắt"}
+                  </span>
+                  <span class="text-[10px] font-bold text-slate-400">#${Number(app.order ?? 0)}</span>
+                </div>
+                <p class="text-[11px] font-semibold text-slate-500 mt-0.5">${escapeHtml(app.category || "")}</p>
+                <p class="text-[11px] text-slate-400 truncate mt-1" title="${escapeHtml(app.url)}">
+                  <i class="fa-solid fa-link mr-1"></i>${escapeHtml(app.url || "#")}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="editApp('${app.id}')" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 px-3.5 py-2 text-xs font-bold text-slate-700 transition">
+                <i class="fa-solid fa-pen"></i> Sửa
+              </button>
+              <button type="button" onclick="removeApp('${app.id}', '${escapeHtml(app.name).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 px-3.5 py-2 text-xs font-bold text-slate-700 transition">
+                <i class="fa-solid fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    listenLicenseApps(renderList, (err) => {
+      listContainer.innerHTML = `
+        <div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-6 text-xs font-bold">
+          Không thể kết nối Firebase Realtime Database: ${escapeHtml(err.message)}
+        </div>`;
+    });
+  </script>
+</body>
+</html>

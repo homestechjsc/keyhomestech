@@ -1,0 +1,25 @@
+{
+  "name": "HOMESTECH JSC — License Center",
+  "short_name": "HomesKey",
+  "description": "Trung tâm quản lý bản quyền phần mềm tập trung trong hệ sinh thái HOMESTECH JSC.",
+  "start_url": "./homeskey.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071b2a",
+  "theme_color": "#071b2a",
+  "icons": [
+    {
+      "src": "https://homestechjsc.vn/wp-content/uploads/2026/12/HomesKey.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://homestechjsc.vn/wp-content/uploads/2026/12/HomesKey.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

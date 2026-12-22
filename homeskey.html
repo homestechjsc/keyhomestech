@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2a">
+  <title>HOMESTECH JSC — License Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; background:#f3f6fa; }
+    .sidebar { background:linear-gradient(165deg,#071b2a 0%,#0b2638 58%,#0b3440 100%); }
+    .brand-mark { background:linear-gradient(145deg,#10b981,#0f766e); box-shadow:0 10px 25px rgba(16,185,129,.22); }
+    .nav-filter { transition:all .18s ease; }
+    .nav-filter.active { background:rgba(255,255,255,.11); color:#fff; box-shadow:inset 3px 0 #34d399; }
+    .app-card { transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+    .app-card:hover { transform:translateY(-3px); border-color:#b9d5ce; box-shadow:0 18px 38px -24px rgba(15,23,42,.3); }
+    .stat-card { background:linear-gradient(145deg,#fff,#fbfdff); }
+    .soft-grid { background-image:radial-gradient(#cbd5e1 0.7px,transparent .7px); background-size:17px 17px; }
+    .search-field:focus { outline:none; border-color:#10b981; box-shadow:0 0 0 4px rgba(16,185,129,.10); }
+    .btn-primary { background:#0b2638; transition:all .18s ease; }
+    .btn-primary:hover { background:#10445a; transform:translateY(-1px); }
+    .status-dot { box-shadow:0 0 0 3px rgba(16,185,129,.10); }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased">
+<div class="min-h-screen lg:flex">
+  <aside class="sidebar hidden lg:flex lg:w-[270px] lg:flex-col lg:fixed lg:inset-y-0 text-slate-200 z-30">
+    <div class="px-6 h-[82px] flex items-center gap-3 border-b border-white/10">
+      <div class="brand-mark w-11 h-11 rounded-2xl text-white flex items-center justify-center text-lg"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <div class="font-black tracking-[.12em] text-white text-[15px]">HOMESTECH</div>
+        <div class="text-[10px] uppercase tracking-[.22em] text-emerald-300 font-bold mt-1">License Center</div>
+      </div>
+    </div>
+    <div class="px-5 pt-8">
+      <p class="px-3 mb-3 text-[10px] uppercase tracking-[.2em] font-extrabold text-slate-500">Không gian quản lý</p>
+      <nav class="space-y-1.5">
+        <button type="button" onclick="setStatusFilter('all')" data-filter="all" class="nav-filter active w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-grid-2 w-4 text-emerald-300"></i>Tất cả phần mềm</span><span id="badge-all" class="text-[11px] rounded-lg bg-white/10 px-2 py-1">0</span>
+        </button>
+        <button type="button" onclick="setStatusFilter('active')" data-filter="active" class="nav-filter w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-circle-check w-4 text-emerald-300"></i>Đang hoạt động</span><span id="badge-active" class="text-[11px] rounded-lg bg-emerald-400/15 text-emerald-200 px-2 py-1">0</span>
+        </button>
+        <button type="button" onclick="setStatusFilter('coming_soon')" data-filter="coming_soon" class="nav-filter w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300">
+          <span class="flex items-center gap-3"><i class="fa-regular fa-clock w-4 text-amber-300"></i>Sắp ra mắt</span><span id="badge-soon" class="text-[11px] rounded-lg bg-amber-400/15 text-amber-200 px-2 py-1">0</span>
+        </button>
+        <div class="pt-4 mt-4 border-t border-white/10">
+          <a href="setkey.html" class="nav-filter w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-emerald-200 hover:bg-white/10">
+            <i class="fa-solid fa-sliders w-4 text-emerald-300"></i>Quản lý danh mục Key
+          </a>
+        </div>
+      </nav>
+    </div>
+    <div class="mt-auto p-5">
+      <div class="rounded-2xl border border-white/10 bg-white/[.06] p-4">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center font-extrabold text-xs">TB</div>
+          <div><p class="text-sm font-bold text-white">Mr. Bảo</p><p class="text-[11px] text-slate-400">Super Admin</p></div>
+        </div>
+        <a href="tel:0906255788" class="flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 py-2.5 text-xs font-bold text-emerald-200 transition"><i class="fa-solid fa-phone"></i>0906 255 788</a>
+      </div>
+      <p class="text-[10px] text-slate-500 mt-5 text-center">HOMESTECH JSC · Technology ecosystem</p>
+    </div>
+  </aside>
+
+  <div class="lg:pl-[270px] min-w-0 flex-1 flex flex-col min-h-screen">
+    <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-xl border-b border-slate-200/80">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-7 h-[72px] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="lg:hidden brand-mark w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="min-w-0">
+            <p class="text-[10px] uppercase tracking-[.18em] text-emerald-700 font-extrabold mb-1">Hệ sinh thái HOMESTECH</p>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">Trung tâm quản lý bản quyền</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <label class="relative block w-[135px] sm:w-[240px]">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="search-input" type="search" placeholder="Tìm phần mềm..." class="search-field w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2.5 text-xs sm:text-sm font-medium placeholder:text-slate-400 transition">
+          </label>
+          <a href="setkey.html" title="Quản lý danh mục Key" class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-2.5 text-xs font-extrabold transition">
+            <i class="fa-solid fa-plus"></i><span class="hidden md:inline">Cài đặt Key</span>
+          </a>
+          <div class="hidden sm:flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button type="button" onclick="setViewMode('grid')" id="btn-view-grid" aria-label="Dạng thẻ" title="Dạng thẻ" class="w-9 h-8 rounded-lg bg-white text-slate-900 shadow-sm"><i class="fa-solid fa-grip"></i></button>
+            <button type="button" onclick="setViewMode('table')" id="btn-view-table" aria-label="Dạng bảng" title="Dạng bảng" class="w-9 h-8 rounded-lg text-slate-500"><i class="fa-solid fa-list"></i></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative flex-1 overflow-hidden">
+      <div class="absolute inset-0 soft-grid opacity-30 pointer-events-none"></div>
+      <div class="relative max-w-[1400px] mx-auto px-4 sm:px-7 py-7 sm:py-9 space-y-7">
+        <section class="relative overflow-hidden rounded-[26px] bg-[#0b2638] text-white p-6 sm:p-8 shadow-xl shadow-slate-900/10">
+          <div class="absolute -right-12 -top-24 w-72 h-72 rounded-full border border-emerald-300/10"></div>
+          <div class="absolute right-10 -bottom-32 w-72 h-72 rounded-full border border-emerald-300/10"></div>
+          <div class="absolute right-24 top-8 w-28 h-28 rounded-full bg-emerald-400/10 blur-2xl"></div>
+          <div class="relative max-w-2xl">
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>License management portal</div>
+            <h2 class="mt-4 text-2xl sm:text-3xl font-black tracking-tight leading-tight">Quản lý bản quyền<br class="hidden sm:block">phần mềm tập trung.</h2>
+            <p class="mt-3 max-w-xl text-sm leading-6 text-slate-300">Truy cập nhanh các hệ thống kích hoạt, quản lý và gia hạn license key trong hệ sinh thái phần mềm HOMESTECH.</p>
+          </div>
+          <div class="relative mt-6 flex flex-wrap gap-3 text-[11px] font-semibold text-slate-300">
+            <span class="inline-flex items-center gap-2"><i class="fa-solid fa-lock text-emerald-300"></i>Truy cập tập trung</span>
+            <span class="inline-flex items-center gap-2"><i class="fa-solid fa-arrows-rotate text-emerald-300"></i>Đồng bộ Realtime</span>
+            <span class="inline-flex items-center gap-2"><i class="fa-solid fa-headset text-emerald-300"></i>Hỗ trợ HOMESTECH</span>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div class="stat-card border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
+            <div><p class="text-[10px] sm:text-[11px] uppercase tracking-[.13em] font-extrabold text-slate-500">Tổng hệ thống</p><p id="stat-total" class="text-3xl font-black text-slate-900 mt-2">0</p><p class="text-[11px] text-slate-400 mt-1">Trong danh mục</p></div>
+            <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-cubes-stacked text-lg"></i></div>
+          </div>
+          <div class="stat-card border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
+            <div><p class="text-[10px] sm:text-[11px] uppercase tracking-[.13em] font-extrabold text-slate-500">Đang hoạt động</p><p id="stat-active" class="text-3xl font-black text-emerald-600 mt-2">0</p><p class="text-[11px] text-slate-400 mt-1">Có thể truy cập</p></div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-circle-check text-lg"></i></div>
+          </div>
+          <div class="stat-card border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
+            <div><p class="text-[10px] sm:text-[11px] uppercase tracking-[.13em] font-extrabold text-slate-500">Sắp ra mắt</p><p id="stat-soon" class="text-3xl font-black text-amber-500 mt-2">0</p><p class="text-[11px] text-slate-400 mt-1">Đang phát triển</p></div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center"><i class="fa-regular fa-clock text-lg"></i></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+            <div><p class="text-[10px] uppercase tracking-[.18em] font-extrabold text-emerald-700">Danh mục ứng dụng</p><h2 class="text-xl font-extrabold text-slate-900 mt-1">Các hệ thống phần mềm</h2><p class="text-xs text-slate-500 mt-1">Chọn một hệ thống để mở trang quản lý bản quyền tương ứng.</p></div>
+            <div class="flex lg:hidden gap-2 overflow-x-auto pb-1">
+              <button type="button" onclick="setStatusFilter('all')" data-mfilter="all" class="m-filter px-3.5 py-2 rounded-full text-xs font-bold bg-[#0b2638] text-white whitespace-nowrap">Tất cả</button>
+              <button type="button" onclick="setStatusFilter('active')" data-mfilter="active" class="m-filter px-3.5 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 whitespace-nowrap">Đang hoạt động</button>
+              <button type="button" onclick="setStatusFilter('coming_soon')" data-mfilter="coming_soon" class="m-filter px-3.5 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 whitespace-nowrap">Sắp ra mắt</button>
+            </div>
+          </div>
+          <div id="apps-container" aria-live="polite">
+            <div class="rounded-2xl border border-slate-200 bg-white px-5 py-14 text-center text-sm text-slate-400">
+              <i class="fa-solid fa-spinner fa-spin mr-2"></i>Đang đồng bộ danh sách từ Firebase...
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white px-4 sm:px-7 py-4">
+      <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span><strong class="text-slate-800 tracking-wide">HOMESTECH JSC</strong><span class="mx-2 text-slate-300">•</span>Kiến tạo công nghệ cuộc sống</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-600"></i>License Center <span class="text-slate-300">|</span> <a class="hover:text-emerald-700" href="https://www.homestechjsc.vn" target="_blank" rel="noopener noreferrer">homestechjsc.vn</a></span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Firebase SDK (Compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="app.js"></script>
+<script>
+let LICENSE_APPS = [];
+let currentFilter = 'all';
+let currentView = 'grid';
+const container = document.getElementById('apps-container');
+const searchInput = document.getElementById('search-input');
+
+function updateStats() {
+  const total = LICENSE_APPS.length;
+  const active = LICENSE_APPS.filter(a => a.status === 'active').length;
+  const soon = LICENSE_APPS.filter(a => a.status === 'coming_soon').length;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-active').textContent = active;
+  document.getElementById('stat-soon').textContent = soon;
+  document.getElementById('badge-all').textContent = total;
+  document.getElementById('badge-active').textContent = active;
+  document.getElementById('badge-soon').textContent = soon;
+}
+
+function setStatusFilter(filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.nav-filter').forEach(btn => {
+    if (btn.dataset.filter) btn.classList.toggle('active', btn.dataset.filter === filter);
+  });
+  document.querySelectorAll('.m-filter').forEach(btn => {
+    const selected = btn.dataset.mfilter === filter;
+    btn.className = `m-filter px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap ${selected ? 'bg-[#0b2638] text-white' : 'bg-white border border-slate-200 text-slate-600'}`;
+  });
+  renderApps();
+}
+
+function setViewMode(mode) {
+  currentView = mode;
+  document.getElementById('btn-view-grid').className = `w-9 h-8 rounded-lg ${mode === 'grid' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`;
+  document.getElementById('btn-view-table').className = `w-9 h-8 rounded-lg ${mode === 'table' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`;
+  renderApps();
+}
+
+function renderApps() {
+  const q = searchInput.value.trim().toLowerCase();
+  const filtered = LICENSE_APPS.filter(app => {
+    const matchFilter = currentFilter === 'all' || app.status === currentFilter;
+    const matchSearch = [app.name, app.category, app.description].some(value => String(value || '').toLowerCase().includes(q));
+    return matchFilter && matchSearch;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-14 text-center"><div class="mx-auto w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-xl"><i class="fa-regular fa-folder-open"></i></div><p class="mt-4 text-sm font-bold text-slate-700">Chưa có hệ thống phù hợp</p><p class="mt-1 text-xs text-slate-400">Thử từ khóa khác hoặc vào <a href="setkey.html" class="text-emerald-700 font-bold underline">setkey.html</a> để thêm phần mềm mới.</p></div>`;
+    return;
+  }
+
+  if (currentView === 'table') {
+    container.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left min-w-[680px]"><thead class="bg-slate-50 border-b border-slate-200"><tr class="text-[10px] uppercase tracking-[.14em] text-slate-500"><th class="px-5 py-4 font-extrabold">Phần mềm</th><th class="px-4 py-4 font-extrabold">Lĩnh vực</th><th class="px-4 py-4 font-extrabold">Trạng thái</th><th class="px-5 py-4 text-right font-extrabold">Thao tác</th></tr></thead><tbody class="divide-y divide-slate-100">${filtered.map(app => {
+      const active = app.status === 'active';
+      return `<tr class="hover:bg-slate-50/70"><td class="px-5 py-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl ${escapeHtml(app.iconBg || 'bg-slate-100 text-slate-500')} flex items-center justify-center"><i class="${escapeHtml(app.icon || 'fa-solid fa-key')}"></i></div><div><p class="text-sm font-extrabold text-slate-900">${escapeHtml(app.name)}</p><p class="text-[11px] text-slate-500 max-w-md truncate mt-1">${escapeHtml(app.description || '')}</p></div></div></td><td class="px-4 py-4 text-xs font-semibold text-slate-600">${escapeHtml(app.category || '')}</td><td class="px-4 py-4">${statusLabel(active)}</td><td class="px-5 py-4 text-right">${active ? actionButtons(app, true) : '<span class="text-xs text-slate-400">Đang hoàn thiện</span>'}</td></tr>`;
+    }).join('')}</tbody></table></div></div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">${filtered.map(app => {
+    const active = app.status === 'active';
+    return `<article class="app-card bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-5 flex flex-col min-h-[260px] ${active ? '' : 'opacity-80'}">
+      <div class="flex items-start justify-between gap-3"><div class="w-12 h-12 rounded-2xl ${escapeHtml(app.iconBg || 'bg-slate-100 text-slate-500')} flex items-center justify-center text-lg"><i class="${escapeHtml(app.icon || 'fa-solid fa-key')}"></i></div>${statusLabel(active)}</div>
+      <div class="mt-5 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-[.15em] text-slate-400">${escapeHtml(app.category || '')}</p><h3 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHtml(app.name)}</h3><p class="text-xs text-slate-500 leading-6 mt-2">${escapeHtml(app.description || '')}</p></div>
+      <div class="mt-5 pt-4 border-t border-slate-100">${active ? actionButtons(app, false) : '<div class="rounded-xl bg-amber-50 text-amber-700 text-xs font-bold py-3 text-center"><i class="fa-regular fa-clock mr-2"></i>Hệ thống đang được phát triển</div>'}</div>
+    </article>`;
+  }).join('')}</div>`;
+}
+
+function statusLabel(active) {
+  return `<span class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-extrabold whitespace-nowrap ${active ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}"><span class="status-dot w-1.5 h-1.5 rounded-full ${active ? 'bg-emerald-500' : 'bg-amber-500'}"></span>${active ? 'Đang hoạt động' : 'Sắp ra mắt'}</span>`;
+}
+
+function actionButtons(app, compact) {
+  const url = escapeHtml(app.url || '#');
+  return `<div class="flex items-center gap-2"><a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-primary flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-extrabold text-white"><span>${compact ? 'Mở Key' : 'Mở quản lý bản quyền'}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a><button type="button" onclick="copyLink('${url}', this)" title="Sao chép liên kết" aria-label="Sao chép liên kết" class="w-11 h-11 shrink-0 rounded-xl border border-slate-200 text-slate-500 hover:text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50 transition"><i class="fa-regular fa-copy text-sm"></i></button></div>`;
+}
+
+async function copyLink(url, button) {
+  const original = button.innerHTML;
+  try {
+    await navigator.clipboard.writeText(url);
+    button.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i>';
+    button.classList.add('bg-emerald-50','border-emerald-200');
+  } catch (error) {
+    window.prompt('Sao chép liên kết:', url);
+  }
+  setTimeout(() => {
+    button.innerHTML = original;
+    button.classList.remove('bg-emerald-50','border-emerald-200');
+  }, 1600);
+}
+
+searchInput.addEventListener('input', renderApps);
+
+// Lắng nghe dữ liệu realtime từ Firebase
+listenLicenseApps(
+  (apps) => {
+    LICENSE_APPS = apps;
+    updateStats();
+    renderApps();
+  },
+  (err) => {
+    container.innerHTML = `<div class="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-10 text-center text-xs font-bold text-rose-700">Lỗi kết nối Firebase: ${escapeHtml(err.message)}</div>`;
+  }
+);
+</script>
+</body>
+</html>
